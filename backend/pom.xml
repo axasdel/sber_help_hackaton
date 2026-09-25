@@ -31,8 +31,9 @@
 	</properties>
 	<dependencies>
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
+    		<groupId>com.cheernota</groupId>
+    		<artifactId>yandexgpt-client</artifactId>
+    		<version>1.0.0</version>
 		</dependency>
 
 		<dependency>

@@ -394,7 +394,7 @@ function renderAnalysis() {
 function renderQuestion() {
 
     const index = state.currentQuestion;
-    const question = state.questions;
+    const question = state.questions[index];
 
     if (!question) {
         showError("Не удалось получить уточняющий вопрос.");
@@ -517,6 +517,27 @@ function renderPreparingSummary() {
 // ЭКРАН 6 — ПОДТВЕРЖДЕНИЕ
 // ======================================================
 
+async function loadConfirmation() {
+    renderPreparingSummary();
+
+    try {
+        const data = await apiRequest(
+            "/api/summary",
+            {
+                message: state.initialMessage,
+                answers: state.answers
+            }
+        );
+
+        state.summary = data.summary || "Не удалось сформировать резюме.";
+        renderConfirmation();
+
+    } catch (error) {
+        console.error(error);
+        showError("Не удалось сформировать резюме: " + error.message);
+        renderConfirmation();
+    }
+}
 
 function renderConfirmation() {
 
